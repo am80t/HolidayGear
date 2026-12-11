@@ -774,15 +774,63 @@
     ];
 
     const STORES = [
-      { name: 'REI Co-op (New & Used Gear)', desc: 'Quality outdoor gear plus an online/in-store Used Gear section.' },
-      { name: 'Geartrade.com', desc: 'Great marketplace for pre-owned outdoor gear, packs, and clothing.' },
-      { name: 'Patagonia Worn Wear', desc: 'wornwear.patagonia.com — discounted used Patagonia jackets & layers.' },
-      { name: 'ALPS Mountaineering', desc: 'alpsmountaineering.com — Scout-friendly tents, pads, and camp gear.' },
-      { name: 'BSA Online Store', desc: 'Official Scouting uniforms, handbooks, merit badges, and patches.' },
-      { name: 'Bass Pro Shops & Cabela\'s', desc: 'Broad selection of camping, knives, cookware, and outdoor gear.' },
-      { name: 'Academy Sports + Outdoors', desc: 'Affordable camping and everyday outdoor essentials.' },
-      { name: 'Amazon', desc: 'Fast shipping for red flashlights, paracord, and stocking stuffers.' },
-      { name: 'Local Bike Shops (~15 mins away)', desc: 'West Liberty Cycles, REI, Thick Bikes, Kindred Cycles, and Unison Bike Lab.' }
+      {
+        name: 'REI Co-op (New & Used Gear)',
+        desc: 'Quality outdoor gear plus an online/in-store Used Gear section.',
+        links: [
+          { label: 'REI.com', url: 'https://www.rei.com/' },
+          { label: 'REI Used Gear', url: 'https://www.rei.com/used' }
+        ]
+      },
+      {
+        name: 'Geartrade.com',
+        desc: 'Great marketplace for pre-owned outdoor gear, packs, and clothing.',
+        links: [{ label: 'Visit Geartrade', url: 'https://www.geartrade.com/' }]
+      },
+      {
+        name: 'Patagonia Worn Wear',
+        desc: 'Discounted used Patagonia jackets, fleeces, and layers.',
+        links: [{ label: 'wornwear.patagonia.com', url: 'https://wornwear.patagonia.com/' }]
+      },
+      {
+        name: 'ALPS Mountaineering',
+        desc: 'Scout-friendly tents, sleeping pads, and camp gear.',
+        links: [{ label: 'alpsmountaineering.com', url: 'https://alpsmountaineering.com/' }]
+      },
+      {
+        name: 'BSA Online Store',
+        desc: 'Official Scouting uniforms, handbooks, merit badges, and patches.',
+        links: [{ label: 'ScoutShop.org', url: 'https://www.scoutshop.org/' }]
+      },
+      {
+        name: 'Bass Pro Shops & Cabela\'s',
+        desc: 'Broad selection of camping, knives, cookware, and outdoor gear.',
+        links: [
+          { label: 'Bass Pro Shops', url: 'https://www.basspro.com/' },
+          { label: 'Cabela\'s', url: 'https://www.cabelas.com/' }
+        ]
+      },
+      {
+        name: 'Academy Sports + Outdoors',
+        desc: 'Affordable camping and everyday outdoor essentials.',
+        links: [{ label: 'Academy.com', url: 'https://www.academy.com/' }]
+      },
+      {
+        name: 'Amazon',
+        desc: 'Fast shipping for red flashlights, paracord, and stocking stuffers.',
+        links: [{ label: 'Amazon.com', url: 'https://www.amazon.com/' }]
+      },
+      {
+        name: 'Local Bike Shops (~15 mins away)',
+        desc: 'Professionally assembled bikes and local service for Scout rides.',
+        links: [
+          { label: 'Thick Bikes', url: 'https://thickbikes.com/' },
+          { label: 'Kindred Cycles', url: 'http://www.kindredcycles.com/' },
+          { label: 'Unison Bike Lab', url: 'https://www.unisonbikelab.com/' },
+          { label: 'REI', url: 'https://www.rei.com/' },
+          { label: 'West Liberty Cycles', url: 'http://www.westlibertycycles.com/' }
+        ]
+      }
     ];
 
     const STORAGE_KEY = 'troop65_holiday_picks_v1';
@@ -892,7 +940,11 @@
 
     function renderStores() {
       document.getElementById('stores-grid').innerHTML = STORES.map(s =>
-        `<div class="store-item"><strong>${escapeHtml(s.name)}</strong><span>${escapeHtml(s.desc)}</span></div>`
+        `<div class="store-item">
+          <strong>${escapeHtml(s.name)}</strong>
+          <span>${escapeHtml(s.desc)}</span>
+          ${s.links ? `<div class="card-links" style="margin-top:8px;">${s.links.map(l => `<a class="ext-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.label)} ↗</a>`).join('')}</div>` : ''}
+        </div>`
       ).join('');
     }
 
